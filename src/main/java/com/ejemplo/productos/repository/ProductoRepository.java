@@ -1,6 +1,7 @@
 package com.ejemplo.productos.repository;
 
 import com.ejemplo.productos.model.Producto;
+<<<<<<< HEAD
 import org.jspecify.annotations.Nullable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -68,4 +69,9 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     @Nullable
     List<Producto> findByCategoriaAndPrecioGreaterThan100(String categoria, double precioNum);
 
+=======
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ProductoRepository extends JpaRepository<Producto, Long> {
+>>>>>>> e7411784e5c7b9b2344dbd9e965ebf3f3e07b3b3
 }

@@ -1,20 +1,28 @@
 package com.ejemplo.productos.controller;
 
+<<<<<<< HEAD
 
 import com.ejemplo.productos.model.Categoria;
 import com.ejemplo.productos.model.Producto;
 import com.ejemplo.productos.service.CategoriaService;
+=======
+import com.ejemplo.productos.model.Producto;
+>>>>>>> e7411784e5c7b9b2344dbd9e965ebf3f3e07b3b3
 import com.ejemplo.productos.service.ProductoService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+<<<<<<< HEAD
 import java.util.Optional;
 
+=======
+>>>>>>> e7411784e5c7b9b2344dbd9e965ebf3f3e07b3b3
 @Controller
 @RequestMapping("/productos")
 public class ProductoController {
 
+<<<<<<< HEAD
     private final ProductoService productoService;
     private final CategoriaService categoriaService;
 
@@ -22,10 +30,17 @@ public class ProductoController {
     public ProductoController(ProductoService productoService, CategoriaService categoriaService) {
         this.productoService = productoService;
         this.categoriaService = categoriaService;
+=======
+    private final ProductoService service;
+
+    public ProductoController(ProductoService service) {
+        this.service = service;
+>>>>>>> e7411784e5c7b9b2344dbd9e965ebf3f3e07b3b3
     }
 
     @GetMapping
     public String listar(Model model) {
+<<<<<<< HEAD
         model.addAttribute("productos", productoService.listarProductos());
         model.addAttribute("categorias", categoriaService.listarCategorias());
         return "productos";
@@ -116,3 +131,15 @@ public class ProductoController {
         return "productos";
     }
 }
+=======
+        model.addAttribute("productos", service.listarProductos());
+        return "productos";
+    }
+
+    @PostMapping
+    public String guardar(Producto producto) {
+        service.guardarProducto(producto);
+        return "redirect:/productos";
+    }
+}
+>>>>>>> e7411784e5c7b9b2344dbd9e965ebf3f3e07b3b3
